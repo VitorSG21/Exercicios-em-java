@@ -1,0 +1,131 @@
+import java.util.Scanner;
+
+public class sistemaconcessionaria {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int opcao;
+
+        do {
+            System.out.println("\n=== MENU PRINCIPAL ===");
+            System.out.println("1 - Comprar Carro");
+            System.out.println("2 - Sair");
+            System.out.print("Escolha: ");
+            opcao = sc.nextInt();
+            sc.nextLine();
+
+            switch (opcao) {
+
+                case 1:
+                    // Cadastro
+                    System.out.println("\n=== Cadastro Cliente ===");
+
+                    System.out.print("Nome: ");
+                    String nome = sc.nextLine();
+
+                    System.out.print("Idade: ");
+                    int idade = sc.nextInt();
+
+                    sc.nextLine();
+                    System.out.print("Telefone: ");
+                    String telefone = sc.nextLine();
+
+                    System.out.print("Salário: ");
+                    double salario = sc.nextDouble();
+
+                    // Seleção automática do carro
+                    String carro = "";
+                    double preco = 10;
+                    double consumo = 0;
+                    double manutencao = 0;
+
+                    if (salario <= 1500) {
+                        carro = "Fiat Uno";
+                        preco = 25000;
+                        consumo = 14;
+                        manutencao = 1000;
+                    } else if (salario <= 2000) {
+                        carro = "Celta";
+                        preco = 28000;
+                        consumo = 13;
+                        manutencao = 1100;
+                    } else if (salario <= 3000) {
+                        carro = "Gol";
+                        preco = 35000;
+                        consumo = 12;
+                        manutencao = 1300;
+                    } else if (salario <= 4000) {
+                        carro = "Palio";
+                        preco = 40000;
+                        consumo = 12;
+                        manutencao = 1500;
+                    } else if (salario <= 5000) {
+                        carro = "Onix";
+                        preco = 50000;
+                        consumo = 13;
+                        manutencao = 1800;
+                    } else {
+                        carro = "HB20";
+                        preco = 60000;
+                        consumo = 14;
+                        manutencao = 2000;
+                    }
+
+                    System.out.println("\nCarro recomendado: " + carro);
+
+                    // Dados de uso
+                    System.out.print("Quantos KM você roda por mês? ");
+                    double kmMes = sc.nextDouble();
+
+                    System.out.print("Preço da gasolina: ");
+                    double gasolina = sc.nextDouble();
+
+                    // Cálculo combustível
+                    double kmAno = kmMes * 12;
+                    double litros = kmAno / consumo;
+                    double gastoCombustivel = litros * gasolina;
+
+                    // Parcelamento (48x)
+                    int parcelas = 48;
+                    double valorParcela = preco / parcelas;
+
+                    // Total anual
+                    double custoAnual = gastoCombustivel + manutencao + (valorParcela * 12);
+
+                    // Resultado
+                    System.out.println("\n=== RESUMO ===");
+                    System.out.println("Cliente: " + nome);
+                    System.out.println("Carro: " + carro);
+                    System.out.println("Salário: R$ " + salario);
+                    System.out.println("Parcela mensal: R$ " + valorParcela);
+                    System.out.println("Gasto anual combustível: R$ " + gastoCombustivel);
+                    System.out.println("Manutenção anual: R$ " + manutencao);
+                    System.out.println("Custo total anual: R$ " + custoAnual);
+
+                    // Confirmação
+                    System.out.print("\nDeseja comprar o carro? (S/N): ");
+                    sc.nextLine();
+                    String resposta = sc.nextLine();
+
+                    if (resposta.equalsIgnoreCase("S")) {
+                        System.out.println("🚗 Carro comprado com sucesso!");
+                    } else {
+                        System.out.println("Compra cancelada.");
+                    }
+
+                    break;
+
+                case 2:
+                    System.out.println("Saindo do sistema...");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+
+        } while (opcao != 2);
+
+        sc.close();
+    }
+}
